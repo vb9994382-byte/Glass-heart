@@ -1,0 +1,31 @@
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{height:100%;overflow:hidden;background:#12060f;color:#ffeaf3;font-family:'Be Vietnam Pro',system-ui,sans-serif}
+video,canvas{position:fixed;inset:0;width:100%;height:100%;pointer-events:none}
+video{object-fit:cover}
+video.mirror{transform:scaleX(-1)}
+.start video{visibility:hidden}
+
+header{position:fixed;top:0;left:0;right:0;text-align:center;padding-top:calc(env(safe-area-inset-top) + 12px);text-shadow:0 2px 8px #000}
+h1{font-family:'Cormorant Garamond',Georgia,serif;font-size:1.5rem;letter-spacing:.18em;white-space:nowrap}
+.start h1{font-size:clamp(2rem,11vw,4rem);margin-top:4vh}
+h1 span{display:inline-block;white-space:pre;color:transparent;background:linear-gradient(110deg,#ff8fc0 30%,#fff 50%,#ff8fc0 70%) 0/300% 100%;-webkit-background-clip:text;background-clip:text;
+  filter:drop-shadow(0 0 10px #ff4f9a99);animation:rise 1s both,shine 3.5s linear infinite}
+@keyframes rise{from{opacity:0;transform:translateY(24px) scale(1.6);filter:blur(10px)}}
+@keyframes shine{from{background-position:100% 0}to{background-position:-50% 0}}
+.credit{font-size:.7rem;letter-spacing:.25em;opacity:.8}
+
+#intro,#panel{position:fixed;left:0;right:0;bottom:0;text-align:center;padding:14px 16px calc(env(safe-area-inset-bottom) + 14px)}
+#intro p{font-size:.9rem;max-width:32ch;margin:0 auto 16px;line-height:1.6}
+#panel{display:flex;flex-direction:column;gap:8px;align-items:center;font-size:.82rem;background:linear-gradient(transparent,#12060fee 30%)}
+.start #panel,body:not(.start) #intro{display:none}
+#status{font-size:.95rem;font-weight:600;min-height:2.8em;display:flex;align-items:end}
+label{display:flex;gap:8px;align-items:center}
+input{accent-color:#ff6aa8}
+#panel div{display:flex;gap:10px}
+button{font:600 .9rem 'Be Vietnam Pro',system-ui,sans-serif;color:#fff;background:#ff4f9a33;border:1px solid #ff9cc8;border-radius:99px;padding:11px 20px;cursor:pointer}
+#startBtn{background:#d62f78;padding:15px 48px;box-shadow:0 0 30px #ff4f9a88}
+button:disabled{opacity:.5}
+button:focus-visible,input:focus-visible{outline:2px solid #fff}
+#error{position:fixed;left:16px;right:16px;top:45%;background:#4a0c27ee;border-radius:12px;padding:14px;text-align:center;line-height:1.5}
+#error:empty{display:none}
+@media (prefers-reduced-motion:reduce){h1 span{animation:none}}

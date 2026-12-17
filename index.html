@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>GLASS HEART</title>
+<!-- CDN: phông chữ hỗ trợ tiếng Việt -->
+<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;600&family=Cormorant+Garamond:wght@600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body class="start">
+<video id="video" playsinline muted autoplay></video>
+<canvas id="scene"></canvas>
+<canvas id="skeleton"></canvas>
+
+<header>
+  <h1 id="title" aria-label="GLASS HEART"></h1>
+  <p class="credit">CREATED BY VINHVINH</p>
+</header>
+
+<section id="intro">
+  <p>Xòe tay để tạo trái tim pha lê. Trang cần camera và chỉ chạy trên HTTPS hoặc localhost.</p>
+  <button id="startBtn">BẮT ĐẦU</button>
+</section>
+
+<section id="panel">
+  <p id="status" role="status"></p>
+  <small id="gest"></small>
+  <label>Cỡ tim <input id="size" type="range" min="0.6" max="1.6" step="0.05" value="1"></label>
+  <label><input id="bones" type="checkbox"> Hiện khung xương tay</label>
+  <div>
+    <button id="flipBtn">Đổi camera</button>
+    <button id="resetBtn">Làm lại</button>
+  </div>
+</section>
+<p id="error" role="alert"></p>
+<script src="app.js"></script>
+</body>
+</html>
